@@ -1,17 +1,16 @@
 from datetime import date
 import streamlit as st
 from src.analyzer import GestorFinanciero
+from src.ai_coach import AsesorIA
 
-# Configuración general de la página web
 st.set_page_config(page_title="FinanPulse IA", page_icon="📊", layout="wide")
 
 st.title("📊 FinanPulse IA — Analizador de Gastos")
-st.caption("Arquitectura POO + Pandas + Streamlit")
+st.caption("Arquitectura POO + Pandas + Streamlit + Gemini AI")
 
-# Instanciamos el gestor (carga movimientos.csv y crea los objetos Transaccion)
 gestor = GestorFinanciero()
 
-# --- BARRA LATERAL: FORMULARIO PARA NUEVOS GASTOS ---
+# --- BARRA LATERAL: FORMULARIO DE REGISTRO ---
 st.sidebar.header("➕ Registrar nuevo gasto")
 with st.sidebar.form("form_gasto", clear_on_submit=True):
     fecha = st.date_input("Fecha", value=date.today())
@@ -30,7 +29,6 @@ with st.sidebar.form("form_gasto", clear_on_submit=True):
             st.sidebar.error("Escribe una descripción para el gasto.")
         else:
             try:
-                # Aquí actúa el encapsulamiento de POO: si monto <= 0, lanza ValueError
                 gestor.agregar_movimiento(str(fecha), descripcion, categoria, tipo, monto)
                 st.sidebar.success("¡Gasto guardado en movimientos.csv!")
                 st.rerun()
@@ -60,6 +58,19 @@ with der:
             st.warning(alerta)
     else:
         st.success("Sin gastos variables críticos detectados.")
+
+st.divider()
+
+# --- SECCIÓN DE INTELIGENCIA ARTIFICIAL ---
+st.subheader("🤖 Asesor Financiero con IA")
+if st.button("Analizar mis patrones de gasto con Gemini", type="primary"):
+    try:
+        with st.spinner("Analizando tus datos con IA..."):
+            asesor = AsesorIA()
+            diagnostico = asesor.analizar_finanzas(resumen)
+        st.info(diagnostico)
+    except Exception as error:
+        st.error(f"No se pudo conectar con la IA: {error}")
 
 st.divider()
 
