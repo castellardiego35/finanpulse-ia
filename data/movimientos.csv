@@ -1,0 +1,16 @@
+fecha,descripcion,categoria,tipo,monto
+2026-12-01,Plan de datos movil,Servicios,Fijo,45000
+2026-12-01,Suscripcion Spotify,Servicios,Fijo,18000
+2026-12-01,Almuerzo ejecutivo,Comida,Variable,16000
+2026-12-02,Pasajes transporte,Transporte,Fijo,12000
+2026-12-02,Salchipapa con amigos,Comida,Variable,28000
+2026-12-03,Cafe y empanada,Comida,Variable,8500
+2026-12-03,Audifonos inalambricos,Tecnologia,Variable,125000
+2026-12-04,Recarga transporte,Transporte,Fijo,20000
+2026-12-04,Entrada cine,Ocio,Variable,22000
+2026-12-05,Combo hamburguesa,Comida,Variable,34000
+2026-12-05,Cuaderno y lapiceros,Estudio,Variable,15000
+2026-12-06,Uber regreso noche,Transporte,Variable,19000
+2026-12-06,Pizza fin de semana,Comida,Variable,55000
+2026-12-06,Suscripcion nube,Servicios,Fijo,10000
+2026-12-06,Helado,Comida,Variable,9000
